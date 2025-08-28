@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mystic Grove 🌙✨</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fredoka+One:wght@400&family=Nunito:wght@400;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            transition: background 2s ease;
+        }
+        
+        /* Seasonal backgrounds */
+        body.spring {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%);
+        }
+        
+        body.summer {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 50%, #ff8a80 100%);
+        }
+        
+        body.autumn {
+            background: linear-gradient(135deg, #ff7e5f 0%, #feb47b 50%, #ff6b35 100%);
+        }
+        
+        body.winter {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #667eea 100%);
+        }
+        
+        /* Magical background stars */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .star {
+            position: absolute;
+            background: #fff;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+        
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+        
+        .container {
+            position: relative;
+            z-index: 2;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .title {
+            font-family: 'Fredoka One', cursive;
+            font-size: 3rem;
+            color: #fff;
+            text-shadow: 0 0 20px rgba(138, 43, 226, 0.8);
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            color: #b8c6db;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+        
+        .time-display {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 15px;
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            color: #fff;
+        }
+        
+        .season-indicator {
+            font-size: 1.1rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .game-area {
+            display: grid;
+            grid-template-columns: 1fr 300px 250px;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .farm-grid {
+            background: rgba(34, 139, 34, 0.2);
+            border-radius: 15px;
+            padding: 20px;
+            border: 2px solid rgba(34, 139, 34, 0.4);
+            backdrop-filter: blur(5px);
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        
+        .plot {
+            aspect-ratio: 1;
+            background: rgba(139, 69, 19, 0.6);
+            border-radius: 10px;
+            border: 2px solid rgba(160, 82, 45, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .plot:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+        }
+        
+        .plot.planted {
+            background: rgba(34, 139, 34, 0.6);
+            border-color: rgba(50, 205, 50, 0.8);
+        }
+        
+        .plot.ready {
+            background: rgba(255, 215, 0, 0.3);
+            border-color: rgba(255, 215, 0, 0.8);
+            animation: glow 2s infinite;
+        }
+        
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 10px rgba(255, 215, 0, 0.5); }
+            50% { box-shadow: 0 0 25px rgba(255, 215, 0, 0.8); }
+        }
+        
+        .crop {
+            font-size: 2rem;
+            animation: grow 0.5s ease-out;
+        }
+        
+        @keyframes grow {
+            0% { transform: scale(0); }
+            100% { transform: scale(1); }
+        }
+        
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .multiplayer-sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .panel {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .panel h3 {
+            color: #fff;
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            text-align: center;
+            font-weight: 700;
+        }
+        
+        .resources {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .resource {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 10px 15px;
+            border-radius: 10px;
+            color: #fff;
+        }
+        
+        .spells {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .spell-btn {
+            background: linear-gradient(135deg, #8a2be2, #9932cc);
+            color: white;
+            border: none;
+            padding: 12px 15px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .spell-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(138, 43, 226, 0.4);
+        }
+        
+        .spell-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .spell-btn.cooldown {
+            background: linear-gradient(135deg, #666, #888);
+        }
+        
+        .creatures {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .creature {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            color: #fff;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .creature:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.02);
+        }
+        
+        .creature-icon {
+            font-size: 2rem;
+            margin-bottom: 5px;
+            display: block;
+        }
+        
+        .creature-name {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .creature-status {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        .actions {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+        }
+        
+        .btn.secondary {
+            background: linear-gradient(135deg, #74b9ff, #0984e3);
+        }
+        
+        .btn.secondary:hover {
+            box-shadow: 0 5px 15px rgba(116, 185, 255, 0.4);
+        }
+        
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(34, 139, 34, 0.9);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 10px;
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .notification.show {
+            transform: translateX(0);
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 5px;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #00ff88, #00cc6a);
+            border-radius: 4px;
+            transition: width 0.3s ease;
+        }
+        
+        .weather-panel {
+            background: rgba(135, 206, 235, 0.2);
+            border: 1px solid rgba(135, 206, 235, 0.4);
+        }
+        
+        .market-panel {
+            background: rgba(255, 215, 0, 0.2);
+            border: 1px solid rgba(255, 215, 0, 0.4);
+        }
+        
+        .weather-info {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            color: #fff;
+        }
+        
+        .market-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 12px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            margin-bottom: 8px;
+            color: #fff;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .market-item:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.02);
+        }
+        
+        .quest-panel {
+            background: rgba(138, 43, 226, 0.2);
+            border: 1px solid rgba(138, 43, 226, 0.4);
+        }
+        
+        .quest-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+        
+        .quest-reward {
+            color: #ffd700;
+            font-weight: 600;
+            margin-top: 5px;
+        }
+        
+        .level-display {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            color: #fff;
+        }
+        
+        .xp-bar {
+            width: 100%;
+            height: 10px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 5px;
+            overflow: hidden;
+            margin-top: 8px;
+        }
+        
+        .xp-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #ffd700, #ffed4e);
+            border-radius: 5px;
+            transition: width 0.5s ease;
+        }
+        
+        .skills {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .skill-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 10px;
+            border-radius: 8px;
+        }
+        
+        .skill-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #fff;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .achievement-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            color: #fff;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .achievement-item:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.02);
+        }
+        
+        .achievement-item.unlocked {
+            background: rgba(34, 139, 34, 0.3);
+            border: 1px solid rgba(34, 139, 34, 0.6);
+        }
+        
+        .achievement-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 5px;
+        }
+        
+        .achievement-icon {
+            font-size: 1.2rem;
+        }
+        
+        .achievement-name {
+            font-weight: 600;
+        }
+        
+        .achievement-desc {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            margin-bottom: 5px;
+        }
+        
+        .achievement-progress {
+            font-size: 0.8rem;
+            color: #ffd700;
+        }
+        
+        .achievement-reward {
+            font-size: 0.8rem;
+            color: #00ff88;
+            margin-top: 3px;
+        }
+        
+        .title-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            color: #fff;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .title-item:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.02);
+        }
+        
+        .title-item.equipped {
+            background: rgba(255, 215, 0, 0.3);
+            border: 2px solid rgba(255, 215, 0, 0.6);
+        }
+        
+        .title-item.locked {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        .title-name {
+            font-weight: 600;
+            margin-bottom: 3px;
+        }
+        
+        .title-desc {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        .shop-panel {
+            background: rgba(138, 43, 226, 0.2);
+            border: 1px solid rgba(138, 43, 226, 0.4);
+        }
+        
+        /* Multiplayer styles */
+        .multiplayer-panel {
+            background: rgba(255, 20, 147, 0.2);
+            border: 1px solid rgba(255, 20, 147, 0.4);
+        }
+        
+        .player-list {
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        
+        .player-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 12px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            margin-bottom: 6px;
+            color: #fff;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .player-item:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.02);
+        }
+        
+        .player-status {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #00ff88;
+        }
+        
+        .chat-container {
+            height: 200px;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 10px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+        
+        .chat-message {
+            margin-bottom: 8px;
+            padding: 6px 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 6px;
+            color: #fff;
+            font-size: 0.9rem;
+        }
+        
+        .chat-message.system {
+            background: rgba(138, 43, 226, 0.3);
+            font-style: italic;
+        }
+        
+        .chat-input-container {
+            display: flex;
+            gap: 8px;
+        }
+        
+        .chat-input {
+            flex: 1;
+            padding: 8px 12px;
+            border: none;
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            font-size: 0.9rem;
+        }
+        
+        .chat-input::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+        
+        .chat-send {
+            padding: 8px 15px;
+            background: linear-gradient(135deg, #ff20b1, #ff6b9d);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .chat-send:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 3px 10px rgba(255, 32, 177, 0.4);
+        }
+        
+        .activity-feed {
+            max-height: 150px;
+            overflow-y: auto;
+        }
+        
+        .activity-item {
+            padding: 6px 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 6px;
+            margin-bottom: 6px;
+            color: #fff;
+            font-size: 0.85rem;
+        }
+        
+        .leaderboard-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 12px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            margin-bottom: 6px;
+            color: #fff;
+            transition: all 0.3s ease;
+        }
+        
+        .leaderboard-item:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.02);
+        }
+        
+        .leaderboard-rank {
+            font-weight: 700;
+            color: #ffd700;
+        }
+        
+        .leaderboard-name {
+            flex: 1;
+            margin-left: 10px;
+        }
+        
+        .leaderboard-score {
+            font-weight: 600;
+        }
+        
+        .trade-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 12px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            margin-bottom: 6px;
+            color: #fff;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .trade-item:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.02);
+        }
+        
+        .trade-offer {
+            font-size: 0.9rem;
+        }
+        
+        .trade-player {
+            font-size: 0.8rem;
+            opacity: 0.8;
+        }
+        
+        @media (max-width: 1200px) {
+            .game-area {
+                grid-template-columns: 1fr 280px;
+            }
+            
+            .multiplayer-sidebar {
+                display: none;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .game-area {
+                grid-template-columns: 1fr;
+            }
+            
+            .title {
+                font-size: 2rem;
+            }
+            
+            .grid {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 8px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 6px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="stars" id="stars"></div>
+    
+    <div class="container">
+        <div class="header">
+            <h1 class="title">Mystic Grove 🌙✨</h1>
+            <p class="subtitle">Multiplayer Enchanted Farming Simulation</p>
+            <div class="time-display">
+                <div class="season-indicator">
+                    <span id="seasonIcon">🌸</span>
+                    <span id="seasonName">Spring</span>
+                </div>
+                <div id="currentDate">January 1, 2025</div>
+                <div>Day <span id="dayCounter">1</span></div>
+            </div>
+        </div>
+        
+        <div class="game-area">
+            <div class="farm-grid">
+                <h3 style="color: #fff; text-align: center; margin-bottom: 20px; font-size: 1.4rem;">🌱 Enchanted Farm</h3>
+                <div class="grid" id="farmGrid">
+                    <!-- Farm plots will be generated here -->
+                </div>
+                <div class="actions">
+                    <button class="btn" onclick="plantAll()">🌱 Plant Seeds</button>
+                    <button class="btn secondary" onclick="harvestAll()">🌾 Harvest All</button>
+                </div>
+            </div>
+            
+            <div class="sidebar">
+                <div class="panel">
+                    <div class="level-display">
+                        <div>Level <span id="playerLevel">1</span> <span id="playerTitle">Novice Farmer</span></div>
+                        <div class="xp-bar">
+                            <div class="xp-fill" id="xpFill" style="width: 25%"></div>
+                        </div>
+                        <div style="font-size: 0.9rem; margin-top: 5px;">
+                            <span id="currentXP">25</span> / <span id="maxXP">100</span> XP
+                        </div>
+                    </div>
+                    <h3>💰 Resources</h3>
+                    <div class="resources">
+                        <div class="resource">
+                            <span>🪙 Gold</span>
+                            <span id="gold">150</span>
+                        </div>
+                        <div class="resource">
+                            <span>🏆 Achievement Points</span>
+                            <span id="achievementPoints">0</span>
+                        </div>
+                        <div class="resource">
+                            <span>🌙 Moonflowers</span>
+                            <span id="moonflowers">5</span>
+                        </div>
+                        <div class="resource">
+                            <span>🔥 Firefruit</span>
+                            <span id="firefruit">3</span>
+                        </div>
+                        <div class="resource">
+                            <span>💎 Crystal Trees</span>
+                            <span id="crystals">1</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="panel">
+                    <h3>🎯 Skills</h3>
+                    <div class="skills">
+                        <div class="skill-item">
+                            <div class="skill-header">
+                                <span>🌱 Farming</span>
+                                <span>Lv.<span id="farmingLevel">0</span></span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="farmingXP" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-header">
+                                <span>✨ Magic</span>
+                                <span>Lv.<span id="magicLevel">0</span></span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="magicXP" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-header">
+                                <span>🏪 Trading</span>
+                                <span>Lv.<span id="tradingLevel">0</span></span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="tradingXP" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-header">
+                                <span>🦄 Creatures</span>
+                                <span>Lv.<span id="creaturesLevel">0</span></span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="creaturesXP" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="panel weather-panel">
+                    <h3>🌤️ Weather</h3>
+                    <div class="weather-info">
+                        <span id="weatherIcon">☀️</span>
+                        <span id="weatherDesc">Sunny</span>
+                        <span id="temperature">22°C</span>
+                    </div>
+                    <div style="color: #fff; font-size: 0.9rem; text-align: center;">
+                        <span id="weatherEffect">+20% crop growth speed</span>
+                    </div>
+                </div>
+                
+                <div class="panel">
+                    <h3>✨ Spells</h3>
+                    <div class="spells">
+                        <button class="spell-btn" onclick="castSpell('grow')" id="growSpell">
+                            🌱 Speed-Grow (10 🪙)
+                        </button>
+                        <button class="spell-btn" onclick="castSpell('rain')" id="rainSpell">
+                            🌧️ Rain Summon (15 🪙)
+                        </button>
+                        <button class="spell-btn" onclick="castSpell('pest')" id="pestSpell">
+                            🛡️ Pest-Banish (20 🪙)
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="panel market-panel">
+                    <h3>🏪 Marketplace</h3>
+                    <div id="marketItems">
+                        <div class="market-item" onclick="sellItem('moonflowers')">
+                            <span>Sell 🌙 Moonflower</span>
+                            <span>+<span id="moonflowerPrice">8</span> 🪙</span>
+                        </div>
+                        <div class="market-item" onclick="sellItem('firefruit')">
+                            <span>Sell 🔥 Firefruit</span>
+                            <span>+<span id="firefruitPrice">12</span> 🪙</span>
+                        </div>
+                        <div class="market-item" onclick="sellItem('crystals')">
+                            <span>Sell 💎 Crystal</span>
+                            <span>+<span id="crystalPrice">25</span> 🪙</span>
+                        </div>
+                        <div class="market-item" onclick="buySeeds()">
+                            <span>Buy 🌱 Seeds (x5)</span>
+                            <span><span id="seedPrice">25</span> 🪙</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="panel">
+                    <h3>🛒 Achievement Shop</h3>
+                    <div id="shopItems">
+                        <div class="market-item" onclick="buyShopItem('fertilizer')">
+                            <span>🌿 Mystic Fertilizer</span>
+                            <span>25 🏆</span>
+                        </div>
+                        <div class="market-item" onclick="buyShopItem('magicWater')">
+                            <span>💧 Enchanted Water</span>
+                            <span>15 🏆</span>
+                        </div>
+                        <div class="market-item" onclick="buyShopItem('spellbook')">
+                            <span>📚 Ancient Spellbook</span>
+                            <span>50 🏆</span>
+                        </div>
+                        <div class="market-item" onclick="buyShopItem('xpBooster')">
+                            <span>🧪 Wisdom Potion</span>
+                            <span>60 🏆</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="panel">
+                    <h3>🦄 Creatures</h3>
+                    <div class="creatures">
+                        <div class="creature" onclick="interactCreature('unicorn')">
+                            <span class="creature-icon">🦄</span>
+                            <div class="creature-name">Luna the Unicorn</div>
+                            <div class="creature-status" id="unicornStatus">Ready for milk collection</div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="unicornProgress" style="width: 100%"></div>
+                            </div>
+                        </div>
+                        <div class="creature" onclick="interactCreature('phoenix')">
+                            <span class="creature-icon">🔥</span>
+                            <div class="creature-name">Blaze the Phoenix</div>
+                            <div class="creature-status" id="phoenixStatus">Egg ready in 8 minutes</div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="phoenixProgress" style="width: 20%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="multiplayer-sidebar">
+                <div class="panel multiplayer-panel">
+                    <h3>👥 Online Players (<span id="playerCount">0</span>)</h3>
+                    <div class="player-list" id="playerList">
+                        <!-- Online players will be populated here -->
+                    </div>
+                </div>
+                
+                <div class="panel multiplayer-panel">
+                    <h3>💬 Global Chat</h3>
+                    <div class="chat-container">
+                        <div class="chat-messages" id="chatMessages">
+                            <!-- Chat messages will appear here -->
+                        </div>
+                        <div class="chat-input-container">
+                            <input type="text" class="chat-input" id="chatInput" placeholder="Type a message..." maxlength="100">
+                            <button class="chat-send" onclick="sendMessage()">Send</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="panel multiplayer-panel">
+                    <h3>📈 Leaderboards</h3>
+                    <div style="margin-bottom: 10px;">
+                        <button class="btn" onclick="switchLeaderboard('gold')" id="goldLeaderBtn" style="padding: 6px 12px; font-size: 0.8rem; margin-right: 5px;">Gold</button>
+                        <button class="btn secondary" onclick="switchLeaderboard('level')" id="levelLeaderBtn" style="padding: 6px 12px; font-size: 0.8rem;">Level</button>
+                    </div>
+                    <div id="leaderboardList">
+                        <!-- Leaderboard will be populated here -->
+                    </div>
+                </div>
+                
+                <div class="panel multiplayer-panel">
+                    <h3>🔄 Player Trading</h3>
+                    <div id="tradeOffers">
+                        <!-- Trade offers will be populated here -->
+                    </div>
+                </div>
+                
+                <div class="panel multiplayer-panel">
+                    <h3>📊 Live Activity</h3>
+                    <div class="activity-feed" id="activityFeed">
+                        <!-- Recent player activities will appear here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="notification" id="notification"></div>
+    
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="public/app.js"></script>
+</body>
+</html>
